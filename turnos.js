@@ -218,7 +218,7 @@ function generarHorariosReserva(duracion, ocupados, bloqueados){
     horariosReserva.innerHTML = "";
     const duracionBloque =
     promocionReserva === "amigos"
-    ?120
+    ?90
     :duracion;
 
     const ahora = new Date();
@@ -281,6 +281,13 @@ function generarHorariosReserva(duracion, ocupados, bloqueados){
                 botonHora.classList.add("seleccionado");
 
                 pasoDatos.classList.add("visible");
+
+                requestAnimationFrame(() => {
+                    pasoDatos.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+                });
 
                 console.log("Horario seleccionado:", horariosSeleccionado);
             
